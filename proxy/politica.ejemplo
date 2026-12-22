@@ -1,0 +1,37 @@
+# Política de ejemplo del proxy MCP, pensada para el servidor
+# oficial de sistema de ficheros (@modelcontextprotocol/server-filesystem).
+#
+# Formato:  <acción> <herramienta> [argumento=patrón ...] [-- motivo]
+#   acción: permitir | denegar | confirmar     (gana la primera regla que case)
+#   herramienta y patrón: globs (* ? [..]); *=patrón casa con cualquier argumento.
+#   Un valor que no es texto (lista, número) se compara con su JSON.
+#   Usa comillas si un patrón lleva espacios:  path="*/Mis documentos/*"
+# confirmar = denegada con «requiere confirmación» salvo que MCP_PROXY_CONFIRMAR
+# la conceda (lista separada por comas de herramientas o globs).
+
+por_defecto confirmar
+
+# Secretos: nunca, en ninguna herramienta ni argumento.
+denegar * *=*/.gnupg/* -- el llavero GPG no se toca
+denegar * *=*/.ssh/* -- las claves SSH no se tocan
+denegar * *=*.pem -- los certificados y claves privadas no se tocan
+
+# Lectura: libre.
+permitir read_text_file
+permitir read_file
+permitir read_media_file
+permitir read_multiple_files
+permitir list_directory
+permitir list_directory_with_sizes
+permitir directory_tree
+permitir search_files
+permitir get_file_info
+permitir list_allowed_directories
+
+# Escritura: nunca en el sistema; en el resto, con confirmación.
+denegar write_file path=/etc/* -- no se escribe en /etc
+denegar edit_file path=/etc/* -- no se escribe en /etc
+confirmar write_file
+confirmar edit_file
+confirmar create_directory
+denegar move_file -- mover o renombrar no entra en este ejemplo

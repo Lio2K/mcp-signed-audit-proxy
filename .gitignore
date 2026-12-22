@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Signing keys (never commit them; the default key lives in ~/.config/lio2k-mcp/)
+*.key
+*.key.pub
+*.pem
+clave
+clave.pub
+k
+k.pub
+
+# Environment files
+.env
+.env.*
+
+# Audit logs and their witness files
+*.jsonl
+*.jsonl.ultimo
+
+# Generated panels
+panel.html
